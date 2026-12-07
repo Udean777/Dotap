@@ -31,12 +31,12 @@ class OnboardingViewModel(
                 }
 
                 OnboardingUiEvent.AgreeClicked -> {
-                    settingsRepository.update { it.copy(isOnboardingCompleted = true) }
+                    settingsRepository.update { it.copy(isOnboardingCompleted = true, isQuickStartPending = true) }
                     _uiEffect.send(OnboardingUiEffect.OpenAccessibilitySettings)
                 }
 
                 OnboardingUiEvent.NotNowClicked -> {
-                    settingsRepository.update { it.copy(isOnboardingCompleted = true) }
+                    settingsRepository.update { it.copy(isOnboardingCompleted = true, isQuickStartPending = false) }
                     _uiEffect.send(OnboardingUiEffect.NavigateToHome)
                 }
             }

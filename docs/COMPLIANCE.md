@@ -59,6 +59,11 @@ Google Play policy requires a **Prominent In-App Disclosure** before directing t
 
 ## 3. Store Listing Materials
 
+### Store graphics
+
+- [App icon](../app/src/main/ic_launcher-playstore.png) (512 × 512 RGBA PNG).
+- [Feature graphic](play-store/feature-graphic.png) (1024 × 500 RGB PNG).
+
 ### 3.1 App Title & Short Description
 * **App Title:** Dotap — Floating Shortcut Dot
 * **Short Description (English, <= 80 chars):**

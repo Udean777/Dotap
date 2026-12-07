@@ -132,7 +132,7 @@
     <string name="app_picker_title">Pilih Aplikasi</string>
     <string name="app_picker_search_hint">Cari aplikasi</string>
     <string name="app_picker_empty">Tidak ada aplikasi yang cocok</string>
-    <string name="mascot_cd_dotap">Maskot kucing Dotap</string>
+    <string name="dotap_logo_description">Logo Dotap</string>
     <string name="appearance_style_section">Gaya Dot</string>
     <string name="dot_style_default">Dot Standar</string>
     <string name="dot_style_app_icon">Ikon Aplikasi</string>
@@ -162,4 +162,26 @@
     <string name="language_system">Sistem</string>
     <string name="language_english">English</string>
     <string name="language_indonesian">Indonesia</string>
+
+    <string name="guide_title">Cara menggunakan Dotap</string>
+    <string name="guide_enable_title">Aktifkan dot melayang</string>
+    <string name="guide_reconnect_title">Sambungkan kembali Dotap</string>
+    <string name="guide_find_title">Temukan dot</string>
+    <string name="guide_find_body">Cari dot melayang di dekat tepi layar.</string>
+    <string name="guide_dot_hidden">Buka Beranda, lalu aktifkan Tampilkan dot melayang.</string>
+    <string name="guide_service_disabled">Buka Beranda untuk mengaktifkan Dotap di setelan Aksesibilitas Android.</string>
+    <string name="guide_service_disconnected">Buka Beranda untuk bantuan menyambungkan kembali layanan aksesibilitas.</string>
+    <string name="guide_shortcuts_title">Pintasan Anda</string>
+    <string name="guide_panel_hint">Ketuk tindakan untuk menjalankannya. Ketuk di luar panel untuk menutupnya.</string>
+    <string name="guide_screenshot_hint">Dot menghilang saat Android mengambil screenshot. Beberapa aplikasi memblokir screenshot.</string>
+    <string name="guide_screenshot_unsupported">Screenshot Dotap memerlukan Android 11 atau yang lebih baru.</string>
+    <string name="guide_missing_app">Pilih aplikasi yang terpasang untuk pintasan ini di Gestur.</string>
+    <string name="guide_show_gestures">Tampilkan gestur lain</string>
+    <string name="guide_hide_gestures">Sembunyikan gestur lain</string>
+    <string name="guide_move_title">Pindahkan dot</string>
+    <string name="guide_move_body">Sentuh dan geser dot ke tempat yang mudah dijangkau.</string>
+    <string name="guide_snap_body">Lepaskan agar dot menempel ke sisi terdekat.</string>
+    <string name="guide_customize_title">Sesuaikan pintasan</string>
+    <string name="guide_customize_body">Coba pilih Senter untuk gestur Tekan lama. Lalu sentuh dan tahan dot untuk menyalakannya.</string>
+    <string name="guide_change_gestures">Ubah gestur</string>
 </resources>

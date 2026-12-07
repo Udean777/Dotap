@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="app/src/main/ic_launcher-playstore.png" width="120" alt="Dotap Cat Logo" />
+  <img src="app/src/main/ic_launcher-playstore.png" width="120" alt="Dotap logo" />
   <h1>Dotap</h1>
   <p><strong>A lightweight, privacy-first floating dot &amp; quick-action assistant for Android.</strong></p>
   <p>
@@ -14,8 +14,8 @@
 
 ## Features
 
-- **Custom Floating Dot Styles:** Choose between **Default Dot**, **App Icon (Dotap Cat)**, or your own **Custom Image** via Android Photo Picker (no storage permission required).
-- **Idle Peeking Cat Mode:** When using the App Icon style, the cat automatically peeks from the screen edge when idle and pops back out on touch.
+- **Custom Floating Dot Styles:** Choose between **Default Dot**, **App Icon (Dotap logo)**, or your own **Custom Image** via Android Photo Picker (no storage permission required).
+- **Idle Edge Peeking:** When using the App Icon style, the logo automatically peeks from the screen edge when idle and pops back out on touch.
 - **Rich Gestures:** Configure **Single Tap**, **Double Tap**, **Long Press**, and **4-way Swipe/Flick** (*Up, Down, Left, Right*) to run actions.
 - **Built-in Floating App Search:** Trigger `Search Apps` from any gesture or panel to open a blurred, auto-focused floating search bar and launch any installed app instantly.
 - **Quick Action Panel:** Customizable 3–8 slot floating panel for Screenshot, Home, Back, Recents, Notifications, Quick Settings, Lock Screen, Flashlight, Open Dotap, and App Shortcuts.

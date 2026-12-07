@@ -10,6 +10,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import com.ssajudn.dotap.R
 import com.ssajudn.dotap.domain.model.InstalledApp
 import com.ssajudn.dotap.presentation.common.AppIconLoader
 import com.ssajudn.dotap.presentation.common.LocalAppIconLoader
@@ -35,6 +36,7 @@ internal class AppSearchHost(
         onDismiss: () -> Unit,
     ) {
         if (view != null) return
+        val searchableApps = includeDotap(apps)
         val owner = OverlayLifecycleOwner()
         val composeView = ComposeView(context).apply {
             setViewTreeLifecycleOwner(owner)
@@ -47,7 +49,7 @@ internal class AppSearchHost(
             setContent {
                 CompositionLocalProvider(LocalAppIconLoader provides appIconLoader) {
                     DotapTheme {
-                        AppSearchOverlayContent(apps, onAppSelected, onDismiss)
+                        AppSearchOverlayContent(searchableApps, onAppSelected, onDismiss)
                     }
                 }
             }
@@ -69,6 +71,13 @@ internal class AppSearchHost(
         runCatching { windowManager.removeViewImmediate(currentView) }
         lifecycleOwner?.destroy()
         lifecycleOwner = null
+    }
+
+    private fun includeDotap(apps: List<InstalledApp>): List<InstalledApp> {
+        val dotap = InstalledApp(packageName = context.packageName, label = context.getString(R.string.app_name))
+        return (apps + dotap)
+            .distinctBy { it.packageName }
+            .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.label })
     }
 
     private fun createLayoutParams(): WindowManager.LayoutParams {

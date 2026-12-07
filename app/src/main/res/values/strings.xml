@@ -132,7 +132,7 @@
     <string name="app_picker_title">Choose App</string>
     <string name="app_picker_search_hint">Search apps</string>
     <string name="app_picker_empty">No matching apps found</string>
-    <string name="mascot_cd_dotap">Dotap cat mascot</string>
+    <string name="dotap_logo_description">Dotap logo</string>
     <string name="appearance_style_section">Dot Style</string>
     <string name="dot_style_default">Default Dot</string>
     <string name="dot_style_app_icon">App Icon</string>
@@ -162,4 +162,26 @@
     <string name="language_system">System</string>
     <string name="language_english">English</string>
     <string name="language_indonesian">Indonesia</string>
+
+    <string name="guide_title">How to use Dotap</string>
+    <string name="guide_enable_title">Turn on the floating dot</string>
+    <string name="guide_reconnect_title">Reconnect Dotap</string>
+    <string name="guide_find_title">Find the dot</string>
+    <string name="guide_find_body">Look for the floating dot near the edge of the screen.</string>
+    <string name="guide_dot_hidden">Go to Home and turn on Show floating dot.</string>
+    <string name="guide_service_disabled">Go to Home to enable Dotap in Android Accessibility settings.</string>
+    <string name="guide_service_disconnected">Go to Home for help reconnecting the accessibility service.</string>
+    <string name="guide_shortcuts_title">Your shortcuts</string>
+    <string name="guide_panel_hint">Tap an action to use it. Tap outside the panel to close it.</string>
+    <string name="guide_screenshot_hint">The dot hides while Android takes the screenshot. Some apps block screenshots.</string>
+    <string name="guide_screenshot_unsupported">Dotap screenshots require Android 11 or later.</string>
+    <string name="guide_missing_app">Choose an installed app for this shortcut in Gestures.</string>
+    <string name="guide_show_gestures">Show more gestures</string>
+    <string name="guide_hide_gestures">Hide extra gestures</string>
+    <string name="guide_move_title">Move the dot</string>
+    <string name="guide_move_body">Touch and drag the dot where you can reach it.</string>
+    <string name="guide_snap_body">Release to snap it to the nearest side.</string>
+    <string name="guide_customize_title">Customize your shortcuts</string>
+    <string name="guide_customize_body">Try setting Long press to Flashlight. Then touch and hold the dot to use it.</string>
+    <string name="guide_change_gestures">Change gestures</string>
 </resources>

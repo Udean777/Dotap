@@ -18,6 +18,24 @@ class SettingsMapperTest {
     }
 
     @Test
+    fun `existing setup without a guide key keeps custom shortcuts`() {
+        val settings = mapper.toDomain(
+            mutablePreferencesOf(
+                SettingsKeys.ONBOARDING_COMPLETED to true,
+                SettingsKeys.ACTION_DOUBLE to ActionType.FLASHLIGHT.name,
+            ),
+        )
+
+        assertEquals(
+            DotSettings.Default.copy(
+                isOnboardingCompleted = true,
+                doubleTapAction = ActionType.FLASHLIGHT,
+            ),
+            settings,
+        )
+    }
+
+    @Test
     fun `out of range values are clamped`() {
         val preferences = mutablePreferencesOf(
             SettingsKeys.DOT_SIZE_DP to 999,

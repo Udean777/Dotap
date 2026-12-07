@@ -27,6 +27,7 @@ data class DotSettings(
     val customDotImagePath: String? = null,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val appLanguage: AppLanguage = AppLanguage.SYSTEM,
+    val isQuickStartPending: Boolean = Defaults.QUICK_START_PENDING,
 ) {
     /** Idle opacity as a 0..1 alpha; 100% is the upper limit and means no fading. */
     val idleAlpha: Float get() = idleOpacityPercent.toFloat() / Limits.MAX_IDLE_OPACITY_PERCENT
@@ -65,6 +66,16 @@ data class DotSettings(
             Limits.MAX_Y_RATIO,
         ),
     )
+
+    fun actionFor(gesture: GestureType): ActionType = when (gesture) {
+        GestureType.SINGLE_TAP -> singleTapAction
+        GestureType.DOUBLE_TAP -> doubleTapAction
+        GestureType.LONG_PRESS -> longPressAction
+        GestureType.SWIPE_UP -> swipeUpAction
+        GestureType.SWIPE_DOWN -> swipeDownAction
+        GestureType.SWIPE_LEFT -> swipeLeftAction
+        GestureType.SWIPE_RIGHT -> swipeRightAction
+    }
 
     fun appPackageFor(gesture: GestureType): String? = when (gesture) {
         GestureType.SINGLE_TAP -> singleTapAppPackage

@@ -4,6 +4,7 @@ import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import com.ssajudn.dotap.domain.model.ActionType
 import com.ssajudn.dotap.domain.model.AppLanguage
+import com.ssajudn.dotap.domain.model.Defaults
 import com.ssajudn.dotap.domain.model.DotSettings
 import com.ssajudn.dotap.domain.model.DotStyle
 import com.ssajudn.dotap.domain.model.Limits
@@ -42,7 +43,7 @@ internal class SettingsMapper {
             isOnboardingCompleted = preferences.value(SettingsKeys.ONBOARDING_COMPLETED, d.isOnboardingCompleted),
             dotStyle = toDotStyle(preferences[SettingsKeys.DOT_STYLE], d.dotStyle),
             customDotImagePath = preferences[SettingsKeys.CUSTOM_DOT_IMAGE_PATH]?.takeIf { it.isNotBlank() },
-        ).withClampedValues().withThemeAndLanguage(preferences)
+        ).withClampedValues().withAppPreferences(preferences)
     }
 
     private fun DotSettings.withClampedValues(): DotSettings = this
@@ -75,6 +76,7 @@ internal class SettingsMapper {
         preferences[SettingsKeys.DOT_SIDE] = if (settings.isRightSide) SIDE_RIGHT else SIDE_LEFT
         preferences[SettingsKeys.DOT_Y_RATIO] = settings.yRatio
         preferences[SettingsKeys.ONBOARDING_COMPLETED] = settings.isOnboardingCompleted
+        preferences[SettingsKeys.QUICK_START_PENDING] = settings.isQuickStartPending
         preferences[SettingsKeys.DOT_STYLE] = settings.dotStyle.name
         writeOptionalString(preferences, SettingsKeys.CUSTOM_DOT_IMAGE_PATH, settings.customDotImagePath)
         preferences[SettingsKeys.THEME_MODE] = settings.themeMode.name
@@ -153,7 +155,8 @@ private fun toAppLanguage(
     fallback: AppLanguage,
 ): AppLanguage = AppLanguage.entries.firstOrNull { it.name == stored } ?: fallback
 
-private fun DotSettings.withThemeAndLanguage(preferences: Preferences): DotSettings = copy(
+private fun DotSettings.withAppPreferences(preferences: Preferences): DotSettings = copy(
+    isQuickStartPending = preferences[SettingsKeys.QUICK_START_PENDING] ?: Defaults.QUICK_START_PENDING,
     themeMode = toThemeMode(preferences[SettingsKeys.THEME_MODE], DotSettings.Default.themeMode),
     appLanguage = toAppLanguage(preferences[SettingsKeys.APP_LANGUAGE], DotSettings.Default.appLanguage),
 )

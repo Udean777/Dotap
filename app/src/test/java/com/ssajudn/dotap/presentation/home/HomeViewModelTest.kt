@@ -46,6 +46,35 @@ class HomeViewModelTest {
     )
 
     @Test
+    fun guideLinkNavigatesRegardlessOfServiceStatus() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiEffect.test {
+            viewModel.onEvent(HomeUiEvent.OpenGuideClicked)
+            assertEquals(HomeUiEffect.NavigateToGuide, awaitItem())
+        }
+    }
+
+    @Test
+    fun guideRequiresPendingSetupAndConnection() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            assertFalse(awaitItem().shouldOpenQuickStart)
+            settingsRepository.update { it.copy(isQuickStartPending = true) }
+            assertFalse(awaitItem().shouldOpenQuickStart)
+            source.flow.value = true
+            assertFalse(awaitItem().shouldOpenQuickStart)
+            tracker.setConnected(true)
+            assertTrue(awaitItem().shouldOpenQuickStart)
+            settingsRepository.update { it.copy(isQuickStartPending = false) }
+            assertFalse(awaitItem().shouldOpenQuickStart)
+            tracker.setConnected(false)
+            assertFalse(awaitItem().shouldOpenQuickStart)
+            tracker.setConnected(true)
+            assertFalse(awaitItem().shouldOpenQuickStart)
+        }
+    }
+
+    @Test
     fun onOpenSettingsClicked_emitsNavigateEffect() = runTest {
         val viewModel = viewModel()
         viewModel.uiEffect.test {

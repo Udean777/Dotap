@@ -19,6 +19,32 @@ class DotSettingsTest {
         assertEquals(ActionType.SCREENSHOT, settings.doubleTapAction)
         assertEquals(ActionType.NONE, settings.longPressAction)
         assertFalse(settings.isOnboardingCompleted)
+        assertFalse(settings.isQuickStartPending)
+    }
+
+    @Test
+    fun actionFor_returnsEachGesturesAssignment() {
+        val settings = DotSettings(
+            singleTapAction = ActionType.HOME,
+            doubleTapAction = ActionType.SCREENSHOT,
+            longPressAction = ActionType.FLASHLIGHT,
+            swipeUpAction = ActionType.RECENTS,
+            swipeDownAction = ActionType.NOTIFICATIONS,
+            swipeLeftAction = ActionType.BACK,
+            swipeRightAction = ActionType.NONE,
+        )
+        assertEquals(
+            listOf(
+                ActionType.HOME,
+                ActionType.SCREENSHOT,
+                ActionType.FLASHLIGHT,
+                ActionType.RECENTS,
+                ActionType.NOTIFICATIONS,
+                ActionType.BACK,
+                ActionType.NONE,
+            ),
+            GestureType.entries.map(settings::actionFor),
+        )
     }
 
     @Test

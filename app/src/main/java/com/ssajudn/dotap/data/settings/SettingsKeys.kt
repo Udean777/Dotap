@@ -27,6 +27,7 @@ internal object SettingsKeys {
     val SNAP_TO_EDGE = booleanPreferencesKey("snap_to_edge")
     val DOT_SIDE = stringPreferencesKey("dot_side")
     val DOT_Y_RATIO = floatPreferencesKey("dot_y_ratio")
+    val QUICK_START_PENDING = booleanPreferencesKey("quick_start_pending")
     val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
     val DOT_STYLE = stringPreferencesKey("dot_style")
     val CUSTOM_DOT_IMAGE_PATH = stringPreferencesKey("custom_dot_image_path")

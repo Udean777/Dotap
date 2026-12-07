@@ -2,6 +2,7 @@ package com.ssajudn.dotap.presentation.navigation
 
 object Destinations {
     const val ONBOARDING = "onboarding"
+    const val GUIDE = "guide"
     const val HOME = "home"
     const val SETTINGS = "settings"
     const val GESTURES = "gestures"

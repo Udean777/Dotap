@@ -17,6 +17,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -24,6 +25,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -31,7 +33,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import com.ssajudn.dotap.R
 import com.ssajudn.dotap.domain.model.ServiceStatus
 import com.ssajudn.dotap.presentation.common.DotapCard
@@ -39,6 +44,8 @@ import com.ssajudn.dotap.presentation.common.ExpressiveIconBadge
 import com.ssajudn.dotap.presentation.common.ExpressiveSectionHeader
 import com.ssajudn.dotap.presentation.common.LabeledSwitchRow
 import com.ssajudn.dotap.presentation.theme.DotapTheme
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 
 @Composable
 fun HomeRoute(
@@ -46,6 +53,16 @@ fun HomeRoute(
     onEffect: (HomeUiEffect) -> Unit,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val dispatchEffect by rememberUpdatedState(onEffect)
+    LaunchedEffect(viewModel, lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            viewModel.uiState
+                .map { it.shouldOpenQuickStart }
+                .distinctUntilChanged()
+                .collect { eligible -> if (eligible) dispatchEffect(HomeUiEffect.NavigateToGuide) }
+        }
+    }
     LaunchedEffect(viewModel) {
         viewModel.uiEffect.collect(onEffect)
     }
@@ -115,6 +132,12 @@ private fun HomeBody(
         )
         ExpressiveSectionHeader(text = stringResource(R.string.home_section_customize))
         SettingsNavigationCard(onClick = { onEvent(HomeUiEvent.OpenSettingsClicked) })
+        OutlinedButton(
+            onClick = { onEvent(HomeUiEvent.OpenGuideClicked) },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.guide_title))
+        }
     }
 }
 

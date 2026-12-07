@@ -82,3 +82,23 @@ Each task is sized for one focused agent session. Do tasks in order unless the h
   *Accept:* toggling works from gestures and panel slots; unavailable flash hardware shows a clean overlay message.
 - [x] **M7.4** Launch App Shortcut (`ActionType.LAUNCH_APP`): `<queries>` launcher visibility (no `QUERY_ALL_PACKAGES`), `InstalledAppsRepository` + `AppLauncher`, searchable `AppPickerBottomSheet`, and independent target app selection per gesture and per panel slot.
   *Accept:* unit tests pass for per-gesture and per-slot app resolution, DataStore round-trip, and launch failure handling.
+
+## M8 — Quick Start guide (FR-48)
+
+- [x] **M8.1** Add How to use Dotap on Home with current gesture assignments, setup and placement help, and a link to Gesture Settings.
+- [x] **M8.2** Show Quick Start once after the user agrees to setup and the service connects. Persist pending setup across process restarts.
+- [ ] **M8.3** Verify on a physical device. Follow the guide from a fresh setup, capture a screenshot, move the dot, change an assignment, and reopen the guide. Test skipping setup, interrupted setup, and upgrading with existing custom gestures. Check English and Indonesian, dark mode, large text, and TalkBack.
+
+## Overlay regression checks
+
+- [ ] Flick the dot in all four directions at minimum and maximum sizes, at both screen edges and with snapping off. Check that the artwork stays fully visible as it moves and returns, and that taps outside the dot still reach the app beneath it.
+
+## App search
+
+- [x] Include Dotap in floating app search and verify that selecting it opens the app on the emulator.
+- [ ] Repeat the Dotap search and launch check on a physical phone.
+
+## Dotap branding
+
+- [x] Replace the launcher, themed, in-app, and floating app logos. Export the Google Play icon and feature graphic.
+- [ ] Confirm the launcher and floating logo on a physical Android phone, including idle peeking on both sides.

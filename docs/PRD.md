@@ -134,6 +134,7 @@ Note: screenshots need Android 11+ (API 30) and the `canTakeScreenshot` service 
 | FR-45 | Quick Settings tile toggles dot visibility. | P2 |
 | FR-46 | OEM battery guidance screen (Xiaomi, Oppo, Vivo, Samsung, etc.) linking to a vendor-specific help page. | P2 |
 | FR-47 | Localization: English and Indonesian. | P0 (strings externalized), P2 (review) |
+| FR-48 | Home links to a Quick Start guide in English and Indonesian. The guide explains how to find and move the dot, shows current gesture assignments, and links to Gesture Settings. After onboarding consent, show it once when the service connects and the user returns to Dotap. | P1 |
 
 ## 8. Non-functional requirements
 

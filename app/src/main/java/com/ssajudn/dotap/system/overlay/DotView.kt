@@ -59,10 +59,7 @@ class DotView(
     private var customBitmap: Bitmap? = null
     private var activeBitmap: Bitmap? = null
     private val appIconBitmap: Bitmap? by lazy {
-        BitmapFactory.decodeResource(resources, R.drawable.dot_cat_active)
-    }
-    private val peekingCatBitmap: Bitmap? by lazy {
-        BitmapFactory.decodeResource(resources, R.drawable.dot_cat_peeking)
+        BitmapFactory.decodeResource(resources, R.drawable.dotap_floating_logo)
     }
     private val clipPath = Path()
     private val drawRect = RectF()
@@ -81,11 +78,7 @@ class DotView(
             loadedImagePath = state.customDotImagePath
             customBitmap = state.customDotImagePath?.let { runCatching { BitmapFactory.decodeFile(it) }.getOrNull() }
         }
-        activeBitmap = selectDotBitmap(
-            style = state.dotStyle,
-            peeking = isIdlePeeking,
-            bitmaps = Triple(peekingCatBitmap, appIconBitmap, customBitmap),
-        )
+        activeBitmap = selectDotBitmap(state.dotStyle, customBitmap) { appIconBitmap }
         if (!state.isVisible || state.isHiddenForCapture) {
             animate().cancel()
             colorAnimator?.cancel()
@@ -172,8 +165,6 @@ class DotView(
             canvas.withSave {
                 if (!isIdlePeeking) {
                     clipPath(clipPath)
-                } else if (!isRightSide) {
-                    scale(-1f, 1f, centerX, centerY)
                 }
                 drawBitmap(bitmap, null, drawRect, null)
             }
@@ -225,13 +216,12 @@ class DotView(
 
 private fun selectDotBitmap(
     style: DotStyle,
-    peeking: Boolean,
-    bitmaps: Triple<Bitmap?, Bitmap?, Bitmap?>,
-): Bitmap? = when {
-    peeking -> bitmaps.first
-    style == DotStyle.APP_ICON -> bitmaps.second
-    style == DotStyle.CUSTOM_IMAGE -> bitmaps.third
-    else -> null
+    customBitmap: Bitmap?,
+    appIcon: () -> Bitmap?,
+): Bitmap? = when (style) {
+    DotStyle.APP_ICON -> appIcon()
+    DotStyle.CUSTOM_IMAGE -> customBitmap
+    DotStyle.DEFAULT -> null
 }
 
 private const val PEEK_OFFSET_RATIO = 0.25f

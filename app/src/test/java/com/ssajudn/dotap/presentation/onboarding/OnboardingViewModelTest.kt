@@ -48,6 +48,7 @@ class OnboardingViewModelTest {
 
             assertTrue(repository.current.isOnboardingCompleted)
             assertEquals(OnboardingUiEffect.NavigateToHome, awaitItem())
+            assertFalse(repository.current.isQuickStartPending)
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -64,6 +65,7 @@ class OnboardingViewModelTest {
 
             assertTrue(repository.current.isOnboardingCompleted)
             assertEquals(OnboardingUiEffect.OpenAccessibilitySettings, awaitItem())
+            assertTrue(repository.current.isQuickStartPending)
             cancelAndIgnoreRemainingEvents()
         }
     }

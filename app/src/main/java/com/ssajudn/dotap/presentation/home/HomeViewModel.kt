@@ -27,7 +27,7 @@ class HomeViewModel(
 
     init {
         observeServiceStatus()
-        observeDotVisibility()
+        observeSettings()
     }
 
     private fun observeServiceStatus() {
@@ -38,10 +38,15 @@ class HomeViewModel(
         }
     }
 
-    private fun observeDotVisibility() {
+    private fun observeSettings() {
         viewModelScope.launch(dispatcherProvider.main) {
             settingsRepository.settings.collect { settings ->
-                _uiState.update { it.copy(isDotEnabled = settings.isDotEnabled) }
+                _uiState.update {
+                    it.copy(
+                        isDotEnabled = settings.isDotEnabled,
+                        isQuickStartPending = settings.isQuickStartPending,
+                    )
+                }
             }
         }
     }
@@ -54,6 +59,8 @@ class HomeViewModel(
 
     private suspend fun handleEvent(event: HomeUiEvent) {
         when (event) {
+            HomeUiEvent.OpenGuideClicked -> _uiEffect.send(HomeUiEffect.NavigateToGuide)
+
             HomeUiEvent.OpenSettingsClicked -> _uiEffect.send(HomeUiEffect.NavigateToSettings)
 
             HomeUiEvent.OpenAccessibilitySettingsClicked -> {

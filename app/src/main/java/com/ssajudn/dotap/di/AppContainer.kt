@@ -21,6 +21,7 @@ import com.ssajudn.dotap.presentation.common.AppIconLoader
 import com.ssajudn.dotap.presentation.gestures.GesturesViewModel
 import com.ssajudn.dotap.presentation.home.HomeViewModel
 import com.ssajudn.dotap.presentation.navigation.ScreenViewModelFactories
+import com.ssajudn.dotap.presentation.onboarding.GuideViewModel
 import com.ssajudn.dotap.presentation.onboarding.OnboardingViewModel
 import com.ssajudn.dotap.presentation.panelsettings.PanelSettingsViewModel
 import com.ssajudn.dotap.presentation.settings.SettingsViewModel
@@ -143,6 +144,16 @@ class AppContainer(
 
     val screenViewModelFactories: ScreenViewModelFactories = ScreenViewModelFactories(
         onboarding = onboardingViewModelFactory,
+        guide = viewModelFactory {
+            initializer {
+                GuideViewModel(
+                    settingsRepository = settingsRepository,
+                    observeServiceStatus = observeServiceStatusUseCase,
+                    installedAppsRepository = installedAppsRepository,
+                    dispatcherProvider = dispatcherProvider,
+                )
+            }
+        },
         home = homeViewModelFactory,
         settings = settingsViewModelFactory,
         gestures = gesturesViewModelFactory,

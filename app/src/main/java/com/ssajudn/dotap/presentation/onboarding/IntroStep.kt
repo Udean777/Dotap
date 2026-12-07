@@ -46,7 +46,7 @@ private data class IntroSlide(
 
 private val INTRO_SLIDES = listOf(
     IntroSlide(
-        R.drawable.mascot_dotap_cat,
+        R.drawable.dotap_logo,
         R.string.onboarding_intro_title,
         R.string.onboarding_intro_desc,
     ),

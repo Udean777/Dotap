@@ -2,36 +2,39 @@ package com.ssajudn.dotap.system.overlay
 
 import android.view.View
 import android.view.animation.AccelerateInterpolator
+import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
 import com.ssajudn.dotap.domain.model.GestureType
 import kotlin.math.hypot
 
-private const val ANTICIPATION_MAX_DP = 10f
+private const val ANTICIPATION_OFFSET_RATIO = 0.08f
 private const val ANTICIPATION_DAMPING = 0.2f
 private const val ANTICIPATION_TILT_DEG = 12f
-private const val ANTICIPATION_COIL = 0.1f
+private const val ANTICIPATION_COIL = 2f * ANTICIPATION_OFFSET_RATIO
 private const val SETTLE_MS = 200L
-private const val SETTLE_OVERSHOOT = 2.0f
-private const val DASH_DISTANCE_DP = 32f
+private const val DASH_OFFSET_RATIO = 0.14f
+private const val DASH_OUT_SCALE = 1f - 2f * DASH_OFFSET_RATIO
 private const val DASH_TILT_DEG = 16f
 private const val DASH_OUT_MS = 120L
 private const val DASH_OUT_ACCELERATION = 1.5f
 private const val DASH_ENTER_OFFSET = 0.7f
-private const val DASH_ENTER_SCALE = 0.8f
+private const val DASH_ENTER_SCALE = 1f - 2f * DASH_OFFSET_RATIO * DASH_ENTER_OFFSET
 private const val DASH_IN_MS = 300L
-private const val DASH_IN_OVERSHOOT = 2.2f
 
 /**
  * Visual feedback for swipe gestures. The dot leans toward the finger while pulled, then dashes out
- * in the swipe direction and springs back in from the opposite side. Durations follow the system
+ * in the swipe direction and returns from the opposite side. Durations follow the system
  * animator scale, so "remove animations" ends each step instantly.
  */
 internal class DotSwipeFeedback(val view: View) {
     private var isDashing = false
-    private val density: Float get() = view.resources.displayMetrics.density
+    private val size: Int get() = minOf(view.width, view.height)
 
     fun anticipate(dx: Float, dy: Float) {
-        val max = ANTICIPATION_MAX_DP * density
+        val max = size * ANTICIPATION_OFFSET_RATIO
+        if (max <= 0f) return
+        view.animate().cancel()
+        view.alpha = 1f
         val tx = (dx * ANTICIPATION_DAMPING).coerceIn(-max, max)
         val ty = (dy * ANTICIPATION_DAMPING).coerceIn(-max, max)
         val progress = hypot(tx, ty) / max
@@ -51,13 +54,14 @@ internal class DotSwipeFeedback(val view: View) {
             .scaleX(1f)
             .scaleY(1f)
             .setDuration(SETTLE_MS)
-            .setInterpolator(OvershootInterpolator(SETTLE_OVERSHOOT))
+            .setInterpolator(DecelerateInterpolator())
             .start()
     }
 
     fun dash(gesture: GestureType) {
         val (dirX, dirY) = gesture.swipeDirection() ?: return
-        val distance = DASH_DISTANCE_DP * density
+        // Shrink by twice the travel to keep the visible circle inside the overlay surface.
+        val distance = size * DASH_OFFSET_RATIO
         val tilt = dirX * DASH_TILT_DEG
         isDashing = true
         view.animate().cancel()
@@ -65,6 +69,8 @@ internal class DotSwipeFeedback(val view: View) {
             .translationX(dirX * distance)
             .translationY(dirY * distance)
             .rotation(tilt)
+            .scaleX(DASH_OUT_SCALE)
+            .scaleY(DASH_OUT_SCALE)
             .alpha(0f)
             .setDuration(DASH_OUT_MS)
             .setInterpolator(AccelerateInterpolator(DASH_OUT_ACCELERATION))
@@ -77,6 +83,7 @@ internal class DotSwipeFeedback(val view: View) {
         if (!isDashing) return
         isDashing = false
         view.animate().cancel()
+        view.translationX = 0f
         view.resetSwipeTransform()
         view.alpha = 1f
     }
@@ -99,7 +106,7 @@ internal class DotSwipeFeedback(val view: View) {
             .scaleY(1f)
             .alpha(1f)
             .setDuration(DASH_IN_MS)
-            .setInterpolator(OvershootInterpolator(DASH_IN_OVERSHOOT))
+            .setInterpolator(DecelerateInterpolator())
             .withEndAction { isDashing = false }
             .start()
     }

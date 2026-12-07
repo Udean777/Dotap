@@ -18,6 +18,8 @@ import com.ssajudn.dotap.presentation.gestures.GesturesViewModel
 import com.ssajudn.dotap.presentation.home.HomeRoute
 import com.ssajudn.dotap.presentation.home.HomeUiEffect
 import com.ssajudn.dotap.presentation.home.HomeViewModel
+import com.ssajudn.dotap.presentation.onboarding.GuideRoute
+import com.ssajudn.dotap.presentation.onboarding.GuideUiEffect
 import com.ssajudn.dotap.presentation.onboarding.OnboardingRoute
 import com.ssajudn.dotap.presentation.onboarding.OnboardingViewModel
 import com.ssajudn.dotap.presentation.panelsettings.PanelSettingsRoute
@@ -46,6 +48,7 @@ fun DotapNavHost(
         homeDestination(navController, factories.home, systemActions)
         settingsDestination(navController, factories.settings)
         gesturesDestination(navController, factories.gestures)
+        guideDestination(navController, factories.guide)
         appearanceDestination(navController, factories.appearance)
         panelSettingsDestination(navController, factories.panelSettings)
         batteryGuidanceDestination(navController, factories.batteryGuidance, systemActions)
@@ -80,12 +83,37 @@ private fun NavGraphBuilder.homeDestination(
             viewModel = viewModel(factory = factory),
             onEffect = { effect ->
                 when (effect) {
+                    HomeUiEffect.NavigateToGuide -> {
+                        if (navController.currentDestination?.route == Destinations.HOME) {
+                            navController.navigate(Destinations.GUIDE) { launchSingleTop = true }
+                        }
+                    }
+
                     HomeUiEffect.NavigateToSettings -> navController.navigate(Destinations.SETTINGS)
+
                     HomeUiEffect.OpenAccessibilitySettings -> systemActions.onOpenAccessibilitySettings()
+
                     HomeUiEffect.OpenAppInfo -> systemActions.onOpenAppInfo()
                 }
             },
         )
+    }
+}
+
+private fun NavGraphBuilder.guideDestination(
+    navController: NavHostController,
+    factory: ViewModelProvider.Factory,
+) {
+    composable(Destinations.GUIDE) {
+        GuideRoute(viewModel = viewModel(factory = factory)) { effect ->
+            when (effect) {
+                GuideUiEffect.NavigateBack -> navController.popBackStack()
+
+                GuideUiEffect.NavigateToGestures -> navController.navigate(Destinations.GESTURES) {
+                    launchSingleTop = true
+                }
+            }
+        }
     }
 }
 

@@ -17,13 +17,17 @@ val ScreenMascotSize = 160.dp
 val CardMascotSize = 104.dp
 
 /**
- * Displays the Dotap cat mascot illustration.
+ * Displays the Dotap logo or a screen illustration.
  */
 @Composable
 fun DotapMascot(
     modifier: Modifier = Modifier,
-    mascotRes: Int = R.drawable.mascot_dotap_cat,
-    contentDescription: String? = stringResource(R.string.mascot_cd_dotap),
+    mascotRes: Int = R.drawable.dotap_logo,
+    contentDescription: String? = if (mascotRes == R.drawable.dotap_logo) {
+        stringResource(R.string.dotap_logo_description)
+    } else {
+        null
+    },
 ) {
     Image(
         painter = painterResource(id = mascotRes),

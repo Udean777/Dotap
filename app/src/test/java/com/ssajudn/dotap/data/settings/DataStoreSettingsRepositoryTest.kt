@@ -10,6 +10,7 @@ import com.ssajudn.dotap.domain.model.Limits
 import com.ssajudn.dotap.testutil.TestDispatcherProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
@@ -59,6 +60,17 @@ class DataStoreSettingsRepositoryTest {
 
         assertEquals(ActionType.BACK, settings.doubleTapAction)
         assertEquals(false, settings.isHapticsEnabled)
+    }
+
+    @Test
+    fun `pending guide survives reopening DataStore`() = runTest {
+        repository.update { it.copy(isOnboardingCompleted = true, isQuickStartPending = true) }
+        dataStoreScope.cancel()
+        dataStoreScope.coroutineContext[Job]?.join()
+
+        setUp()
+
+        assertEquals(true, repository.settings.first().isQuickStartPending)
     }
 
     @Test
